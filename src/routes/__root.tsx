@@ -15,19 +15,19 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="party-bg flex min-h-dvh items-center justify-center px-5">
+    <div className="arena-bg flex min-h-dvh items-center justify-center px-5">
       <div className="max-w-md text-center">
-        <p className="font-display text-7xl font-black text-party">404</p>
-        <h1 className="mt-4 font-display text-xl font-extrabold text-foreground">
+        <p className="font-display text-8xl leading-none font-black text-primary">404</p>
+        <h1 className="mt-4 font-display text-3xl font-extrabold text-foreground uppercase">
           Dieser Becher ist leer
         </h1>
         <p className="mt-3 text-base text-muted-foreground">
-          Diese Karte gibt es nicht. Es gibt nur die Karten 01 bis 30.
+          Diese Seite gibt es nicht. Es gibt nur die Regeln 01 bis 50.
         </p>
         <div className="mt-8">
           <Link
             to="/"
-            className="bg-party inline-flex min-h-12 items-center justify-center rounded-full px-6 text-base font-bold text-primary-foreground"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-bold text-primary-foreground"
           >
             Zur Übersicht
           </Link>
@@ -83,14 +83,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#1a181c" },
-      { title: "Bierpong After Dark" },
-      { name: "description", content: "30 freche Fragen und Aufgaben für eure Bierpong-Runde – eine pro Becher." },
+      { name: "theme-color", content: "#141112" },
+      { title: "Pong & Punish" },
+      { name: "description", content: "50 Regeln für unser Bierpong-Spiel – eine pro Becher." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Bierpong After Dark" },
-      { property: "og:description", content: "30 freche Fragen und Aufgaben für eure Bierpong-Runde – eine pro Becher." },
+      { property: "og:title", content: "Pong & Punish" },
+      { property: "og:description", content: "50 Regeln für unser Bierpong-Spiel – eine pro Becher." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
@@ -103,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Unbounded:wght@600;800;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),

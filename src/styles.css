@@ -32,10 +32,8 @@
  */
 
 @theme inline {
-  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --color-pink: var(--pink);
-  --color-orange: var(--orange);
+  --font-display: "Big Shoulders Display", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -81,30 +79,30 @@
 :root {
   color-scheme: dark;
   --radius: 1.25rem;
-  --background: oklch(0.16 0.006 300);
-  --foreground: oklch(0.97 0.008 60);
-  --card: oklch(0.215 0.008 300);
-  --card-foreground: oklch(0.97 0.008 60);
+  --background: oklch(0.145 0.006 20);
+  --foreground: oklch(0.975 0.004 60);
+  --card: oklch(0.195 0.008 20);
+  --card-foreground: oklch(0.975 0.004 60);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.68 0.26 358);
-  --primary-foreground: oklch(0.14 0.01 300);
-  --secondary: oklch(0.27 0.01 300);
-  --secondary-foreground: oklch(0.97 0.008 60);
-  --muted: oklch(0.25 0.008 300);
-  --muted-foreground: oklch(0.74 0.015 320);
-  --accent: oklch(0.76 0.19 52);
-  --accent-foreground: oklch(0.14 0.01 300);
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.76 0.19 52);
-  --chart-1: oklch(0.68 0.26 358);
-  --chart-2: oklch(0.76 0.19 52);
-  --chart-3: oklch(0.7 0.2 20);
-  --chart-4: oklch(0.82 0.16 80);
-  --chart-5: oklch(0.6 0.22 330);
+  --primary: oklch(0.61 0.235 26);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.235 0.008 20);
+  --secondary-foreground: oklch(0.975 0.004 60);
+  --muted: oklch(0.27 0.01 20);
+  --muted-foreground: oklch(0.76 0.012 30);
+  --accent: oklch(0.27 0.01 20);
+  --accent-foreground: oklch(0.975 0.004 60);
+  --destructive: oklch(0.61 0.235 26);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.975 0.004 60);
+  --chart-1: oklch(0.61 0.235 26);
+  --chart-2: oklch(0.975 0.004 60);
+  --chart-3: oklch(0.76 0.012 30);
+  --chart-4: oklch(0.5 0.19 26);
+  --chart-5: oklch(0.4 0.01 20);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -114,13 +112,8 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 
-  --pink: var(--primary);
-  --orange: var(--accent);
-  --gradient-party: linear-gradient(120deg, var(--pink) 0%, oklch(0.7 0.23 25) 50%, var(--orange) 100%);
-  --glow-pink: 0 0 0 1px color-mix(in oklab, var(--pink) 45%, transparent),
-    0 18px 60px -18px color-mix(in oklab, var(--pink) 70%, transparent);
-  --glow-orange: 0 0 0 1px color-mix(in oklab, var(--orange) 45%, transparent),
-    0 18px 60px -18px color-mix(in oklab, var(--orange) 70%, transparent);
+  --glow-red: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
+    0 24px 70px -22px color-mix(in oklab, var(--primary) 75%, transparent);
 }
 
 @layer base {
@@ -136,33 +129,36 @@
   }
 }
 
-/* Party-Hintergrund: dunkles Anthrazit mit pink/orangem Lichtschein */
-@utility party-bg {
+/* Hintergrund: fast schwarz, roter Lichtschein von oben, feines Raster */
+@utility arena-bg {
   background-color: var(--background);
   background-image:
-    radial-gradient(60rem 34rem at 0% -10%, color-mix(in oklab, var(--pink) 28%, transparent), transparent 60%),
-    radial-gradient(52rem 32rem at 100% 105%, color-mix(in oklab, var(--orange) 24%, transparent), transparent 60%),
+    radial-gradient(56rem 30rem at 50% -12%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 62%),
     radial-gradient(circle at 1px 1px, oklch(1 0 0 / 5%) 1px, transparent 0);
-  background-size: auto, auto, 22px 22px;
-  background-attachment: fixed;
+  background-size: auto, 22px 22px;
 }
 
-@utility text-party {
-  background-image: var(--gradient-party);
-  background-clip: text;
-  color: transparent;
+@utility glow-red {
+  box-shadow: var(--glow-red);
 }
 
-@utility bg-party {
-  background-image: var(--gradient-party);
-}
-
-@utility glow-pink {
-  box-shadow: var(--glow-pink);
-}
-
-@utility glow-orange {
-  box-shadow: var(--glow-orange);
+/* Nummern-Kachel in der Übersicht */
+@utility tile {
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+  &:hover {
+    border-color: var(--primary);
+    background-color: var(--primary);
+  }
+  &:active {
+    transform: scale(0.94);
+    border-color: var(--primary);
+    background-color: var(--primary);
+  }
 }
 
 @keyframes card-in {
@@ -177,7 +173,7 @@
 }
 
 @utility animate-card-in {
-  animation: card-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

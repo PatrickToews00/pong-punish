@@ -10,43 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as QIdRouteImport } from './routes/q.$id'
+import { Route as RegelIdRouteImport } from './routes/regel.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QIdRoute = QIdRouteImport.update({
-  id: '/q/$id',
-  path: '/q/$id',
+const RegelIdRoute = RegelIdRouteImport.update({
+  id: '/regel/$id',
+  path: '/regel/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/q/$id': typeof QIdRoute
+  '/regel/$id': typeof RegelIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/q/$id': typeof QIdRoute
+  '/regel/$id': typeof RegelIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/q/$id': typeof QIdRoute
+  '/regel/$id': typeof RegelIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/q/$id'
+  fullPaths: '/' | '/regel/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/q/$id'
-  id: '__root__' | '/' | '/q/$id'
+  to: '/' | '/regel/$id'
+  id: '__root__' | '/' | '/regel/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  QIdRoute: typeof QIdRoute
+  RegelIdRoute: typeof RegelIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +58,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/q/$id': {
-      id: '/q/$id'
-      path: '/q/$id'
-      fullPath: '/q/$id'
-      preLoaderRoute: typeof QIdRouteImport
+    '/regel/$id': {
+      id: '/regel/$id'
+      path: '/regel/$id'
+      fullPath: '/regel/$id'
+      preLoaderRoute: typeof RegelIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  QIdRoute: QIdRoute,
+  RegelIdRoute: RegelIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

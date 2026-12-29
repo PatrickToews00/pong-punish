@@ -1,17 +1,9 @@
 export function BrandMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-      <defs>
-        <linearGradient id="brand-cup" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--pink)" />
-          <stop offset="1" stopColor="var(--orange)" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M14 16h36l-5.6 35a4 4 0 0 1-4 3.4H23.6a4 4 0 0 1-4-3.4z"
-        fill="url(#brand-cup)"
-      />
-      <rect x="10" y="10" width="44" height="8" rx="4" fill="var(--foreground)" />
+      <circle cx="46" cy="11" r="7" fill="var(--foreground)" />
+      <path d="M12 24h40l-5.8 29a4 4 0 0 1-3.9 3.2H21.7a4 4 0 0 1-3.9-3.2z" fill="var(--primary)" />
+      <rect x="8" y="19" width="48" height="8" rx="4" fill="var(--foreground)" />
     </svg>
   );
 }
