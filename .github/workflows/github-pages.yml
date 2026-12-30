@@ -1,0 +1,89 @@
+# Baut "Pong & Punish" als statische Website und stellt sie auf GitHub Pages bereit.
+#
+# Startet NICHT automatisch: nur von Hand über den Reiter "Actions" →
+# "GitHub Pages" → "Run workflow". Damit geht nichts versehentlich online.
+#
+# Einmalig vorher im Repository: Settings → Pages → Source: "GitHub Actions".
+#
+# Soll später jede Änderung automatisch online gehen, die zwei Zeilen unter
+# "on:" einkommentieren.
+name: GitHub Pages
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      # Liefert den Unterordner der Seite: "/<repo-name>" bei
+      # https://<name>.github.io/<repo-name>/, leer bei eigener Domain.
+      - name: GitHub Pages einrichten
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Abhängigkeiten installieren
+        run: bun install --frozen-lockfile
+
+      - name: Tests
+        run: bun run test
+
+      # GITHUB_PAGES=true schaltet in vite.config.ts den statischen Build ein:
+      # Startseite, /regel/01 bis /regel/50 und 404.html als fertige HTML-Dateien.
+      - name: Build
+        run: bun run build
+        env:
+          GITHUB_PAGES: "true"
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Alle 50 Regeln vorhanden?
+        run: |
+          out=.output/public
+          test -f "$out/index.html" || { echo "::error::$out/index.html fehlt"; exit 1; }
+          test -f "$out/404.html" || { echo "::error::$out/404.html fehlt"; exit 1; }
+          for n in $(seq -w 1 50); do
+            test -f "$out/regel/$n.html" || { echo "::error::Regel $n fehlt ($out/regel/$n.html)"; exit 1; }
+          done
+          echo "Startseite, 404-Seite und Regeln 01–50 sind vorhanden."
+
+      - name: Website hochladen
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .output/public
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages bereitstellen
+        id: deployment
+        uses: actions/deploy-pages@v5
