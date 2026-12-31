@@ -14,4 +14,13 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  // Sonst wird die Wurzel selbst zur 404-Seite und passt nicht mehr zur vorab erzeugten 404.html.
+  it("matches the catch-all route for an unknown address", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/gibt-es-nicht/tief");
+
+    expect(matches.at(-1)?.routeId).toBe("/$");
+  });
 });

@@ -34,3 +34,4 @@ use the editor.
 - GitHub Pages build is opt-in via `GITHUB_PAGES=true` (+ `PAGES_BASE_PATH`) in `vite.config.ts`; without it the Lovable build is unchanged. Why: Pages needs static HTML per route and a subfolder base, Lovable hosting does not.
 - Never hard-code a leading `/` for assets or plain `<a href>`: use `import.meta.env.BASE_URL` or `<Link>`. Why: on GitHub Pages the site lives under `/<repo-name>/`.
 - A new page route must be added to `pages` in `vite.config.ts` and to the check step in `.github/workflows/github-pages.yml`. Why: only listed routes become static files.
+- Unknown addresses are handled by the catch-all route `src/routes/$.tsx`, not by the root's `notFoundComponent` alone. Why: the root turning into the 404 page does not match the prerendered shell (`404.html`) and fails hydration (React error 418).
